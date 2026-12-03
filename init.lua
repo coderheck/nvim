@@ -11,7 +11,8 @@ vim.g.mapleader = ','
 vim.api.nvim_set_option("clipboard", "unnamedplus")
 
 ----- keybindings -----
-vim.keymap.set('n', '<C-H>', 'db', { noremap = true })
+vim.keymap.set('n', '<C-H>', 'db', { noremap = true }) -- compatibility
+vim.keymap.set('n', '<C-BS>', 'db', { noremap = true })
 vim.keymap.set('n', '<C-De>', 'dw', { noremap = true })
 vim.keymap.set('n', '<C-a>', 'ggVG', { noremap = true })
 vim.keymap.set('n', '.e', ':Neotree toggle<CR>', { noremap = true, silent = true })
@@ -30,17 +31,25 @@ vim.keymap.set('n', '.rs', function()
     local runFile = vim.fn.expand("'%:p'")
     vim.cmd("term gppsound \"" .. runFile .. "\"")
 end, { noremap = true })
-vim.keymap.set('n', '<C-_>', 'gcc', { remap = true })
+vim.keymap.set('n', '<C-_>', 'gcc', { remap = true }) -- compatibility
+vim.keymap.set('n', '<C-/>', 'gcc', { remap = true })
 vim.keymap.set('n', '<leader>s', ':w<CR>', {noremap = true})
-vim.keymap.set('i', '<C-H>', '<C-w>', { noremap = true })
+vim.keymap.set('n', '<Esc>', '<cmd>noh<CR>', { desc = 'Clear search highlight' })
+vim.keymap.set('n', 'S', '',  { remap = true, desc = 'kill deleteline keymap' })
+vim.keymap.set('n', '<leader>S', ':w<CR>',  { remap = true, desc = 'save buffer extra keymap' })
+
+vim.keymap.set('i', '<C-H>', '<C-w>', { noremap = true }) -- compatibility
+vim.keymap.set('i', '<C-BS>', '<C-w>', { noremap = true })
 vim.keymap.set('i', '<C-Del>', '<C-o>dw', { noremap = true })
 vim.keymap.set('i', '<C-a>', '<Esc>ggVG', { noremap = true })
+
 vim.keymap.set('v', '<M-Up>', ":m '<-2<CR>gv=gv", { noremap = true, silent = true })
 vim.keymap.set('v', '<M-Down>', ":m '>+1<CR>gv=gv", { noremap = true, silent = true })
 vim.keymap.set('v', '<Tab>', '>gv', { noremap = true, silent = true })
 vim.keymap.set('v', '<S-Tab>', '<gv', { noremap = true, silent = true })
-vim.keymap.set('v', '<C-_>', 'gcgv',  { remap = true })
-vim.keymap.set('n', '<Esc>', '<cmd>noh<CR>', { desc = 'Clear search highlight' })
+vim.keymap.set('v', '<C-_>', 'gcgv',  { remap = true }) -- compatibility
+vim.keymap.set('v', '<C-/>', 'gcgv',  { remap = true })
+vim.keymap.set('v', 'u', '',  { remap = true, desc = 'kill lowercase keymap' })
 
 ----- plugin configs -----
 require("config.lazy")
