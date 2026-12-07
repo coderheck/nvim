@@ -37,6 +37,8 @@ vim.keymap.set('n', '<leader>s', ':w<CR>', {noremap = true})
 vim.keymap.set('n', '<Esc>', '<cmd>noh<CR>', { desc = 'Clear search highlight' })
 vim.keymap.set('n', 'S', '',  { remap = true, desc = 'kill deleteline keymap' })
 vim.keymap.set('n', '<leader>S', ':w<CR>',  { remap = true, desc = 'save buffer extra keymap' })
+vim.keymap.set('n', '<C-S>', ':w<CR>',  { remap = true, desc = 'save buffer extra keymap' })
+vim.keymap.set('n', '<C-s>', ':w<CR>',  { remap = true, desc = 'save buffer extra keymap' })
 
 vim.keymap.set('i', '<C-H>', '<C-w>', { noremap = true }) -- compatibility
 vim.keymap.set('i', '<C-BS>', '<C-w>', { noremap = true })
@@ -84,9 +86,15 @@ cmp.setup({
 		return true
 	end,
 	sources = {
-        { name = 'nvim_lsp' },
-        { name = 'buffer' },
-        { name = 'path' },
+        {
+			name = 'nvim_lsp',
+			entry_filter = function(entry, ctx)
+				local kind = require("cmp.types").lsp.CompletionItemKind[entry:get_kind()]
+				return kind ~= "Constructor"
+			end,
+		},
+        {name = 'buffer'},
+        {name = 'path'},
     },
 	window = {
 		documentation = cmp.config.enable
@@ -95,6 +103,17 @@ cmp.setup({
 require('Comment').setup({
 	ignore = '^$',
 })
+require("neo-tree").setup({
+	event_handlers = {
+		{
+			event = "neo_tree_buffer_enter",
+			handler = function()
+			vim.opt_local.relativenumber = true
+			end,
+		},
+	},
+})
+
 vim.diagnostic.config({ signs = false })
 vim.o.background = "dark"
 vim.cmd([[colorscheme vscode]])
