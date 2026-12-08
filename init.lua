@@ -9,6 +9,9 @@ vim.opt.expandtab = false
 vim.opt.colorcolumn = "70"
 vim.g.mapleader = ','
 vim.api.nvim_set_option("clipboard", "unnamedplus")
+vim.opt.autoindent = true
+vim.opt.smartindent = true
+vim.cmd("filetype plugin indent on")
 
 ----- keybindings -----
 vim.keymap.set('n', '<C-H>', 'db', { noremap = true }) -- compatibility

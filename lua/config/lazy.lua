@@ -32,13 +32,14 @@ require("lazy").setup(
             -- import your plugins 
 			{
                 "nvim-treesitter/nvim-treesitter",
+				branch = "master",
                 build = ":TSUpdate",
                 config = function()
                     local configs = require("nvim-treesitter.configs")
                     configs.setup({
 						ensure_installed = {"c","cpp","lua","toml","html","css"},
 						highlight = {enable = true},
-						indent = {enable = true},
+						-- indent = {enable = true},
 						autotag = {
 							enable = true,
 							enable_close_on_slash = false
